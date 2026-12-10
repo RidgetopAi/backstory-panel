@@ -18,17 +18,19 @@ store directly.
 Backstory has two parts: the `backstory` daemon and CLI, and this panel. Nothing
 needs root; everything goes under your home directory.
 
-**1. The daemon**, from the prebuilt release (x86_64):
+**1. The daemon**, from the prebuilt release (x86_64). The archive's SHA-256 is pinned
+here, in this repo, rather than read from the release, and every step is chained with
+`&&`: if the download or the digest check fails, nothing is extracted, installed or
+started.
 
 ```sh
-cd "$(mktemp -d)"
-curl -LO https://github.com/RidgetopAi/backstory/releases/download/v1.3.5/backstory-1.3.5-linux-amd64.tar.gz
-curl -LO https://github.com/RidgetopAi/backstory/releases/download/v1.3.5/SHA256SUMS
-sha256sum -c SHA256SUMS
-tar -xzf backstory-1.3.5-linux-amd64.tar.gz
-install -Dm755 backstory-1.3.5-linux-amd64/backstory ~/.local/bin/backstory
-install -Dm644 backstory-1.3.5-linux-amd64/backstory.service ~/.config/systemd/user/backstory.service
-systemctl --user daemon-reload
+cd "$(mktemp -d)" &&
+curl -fLO https://github.com/RidgetopAi/backstory/releases/download/v1.3.7/backstory-1.3.7-linux-amd64.tar.gz &&
+echo "be8b44149c7e8df8b9857f58fc15eff03088b51bdb20f2d26f0a91e3f20b4f62  backstory-1.3.7-linux-amd64.tar.gz" | sha256sum -c - &&
+tar -xzf backstory-1.3.7-linux-amd64.tar.gz &&
+install -Dm755 backstory-1.3.7-linux-amd64/backstory ~/.local/bin/backstory &&
+install -Dm644 backstory-1.3.7-linux-amd64/backstory.service ~/.config/systemd/user/backstory.service &&
+systemctl --user daemon-reload &&
 systemctl --user enable --now backstory
 ```
 
@@ -49,7 +51,7 @@ Optional: a Hyprland snippet that sizes and places the panel window and binds
 **Ctrl+Shift+B** to open it:
 
 ```sh
-curl -fLo ~/.config/hypr/backstory.lua https://raw.githubusercontent.com/RidgetopAi/backstory/v1.3.5/ops/hyprland/backstory.lua
+curl -fLo ~/.config/hypr/backstory.lua https://raw.githubusercontent.com/RidgetopAi/backstory/v1.3.7/ops/hyprland/backstory.lua
 ```
 
 then add `require("hypr.backstory")` to your `hyprland.lua`.
@@ -58,14 +60,15 @@ then add `require("hypr.backstory")` to your `hyprland.lua`.
 (`omarchy-install-dev-env go`, or Install > Development > Go in the Omarchy menu):
 
 ```sh
-git clone --branch v1.3.5 https://github.com/RidgetopAi/backstory
+git clone --branch v1.3.7 https://github.com/RidgetopAi/backstory
 cd backstory && make install
 ```
 
 `make install` installs the daemon, this panel and the Hyprland snippet in one go.
 Then run step 2.
 
-**Updating:** repeat step 1 with the new version, then
+**Updating:** repeat step 1 as written in the current version of this README (it pins
+that release's digest), then
 `systemctl --user restart backstory`, `backstory install` (refreshes the agent hooks and
 skills) and `omarchy plugin update ridgetopai.backstory`. From source, check out the new tag and
 run `make install` again; it updates both.
