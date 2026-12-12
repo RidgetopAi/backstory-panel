@@ -25,11 +25,11 @@ started.
 
 ```sh
 cd "$(mktemp -d)" &&
-curl -fLO https://github.com/RidgetopAi/backstory/releases/download/v1.3.8/backstory-1.3.8-linux-amd64.tar.gz &&
-echo "d164bf5750bb8592e413bb0208a0d0e8f1bc2703fee6dc2eba10c472828e2a95  backstory-1.3.8-linux-amd64.tar.gz" | sha256sum -c - &&
-tar -xzf backstory-1.3.8-linux-amd64.tar.gz &&
-install -Dm755 backstory-1.3.8-linux-amd64/backstory ~/.local/bin/backstory &&
-install -Dm644 backstory-1.3.8-linux-amd64/backstory.service ~/.config/systemd/user/backstory.service &&
+curl -fLO https://github.com/RidgetopAi/backstory/releases/download/v1.3.9/backstory-1.3.9-linux-amd64.tar.gz &&
+echo "874217a0941566ead98d29d36e658935a3e760d4e7c253d00cb1ba71ce19e841  backstory-1.3.9-linux-amd64.tar.gz" | sha256sum -c - &&
+tar -xzf backstory-1.3.9-linux-amd64.tar.gz &&
+install -Dm755 backstory-1.3.9-linux-amd64/backstory ~/.local/bin/backstory &&
+install -Dm644 backstory-1.3.9-linux-amd64/backstory.service ~/.config/systemd/user/backstory.service &&
 systemctl --user daemon-reload &&
 systemctl --user enable --now backstory
 ```
@@ -51,7 +51,7 @@ Optional: a Hyprland snippet that sizes and places the panel window and binds
 **Ctrl+Shift+B** to open it:
 
 ```sh
-curl -fLo ~/.config/hypr/backstory.lua https://raw.githubusercontent.com/RidgetopAi/backstory/v1.3.8/ops/hyprland/backstory.lua
+curl -fLo ~/.config/hypr/backstory.lua https://raw.githubusercontent.com/RidgetopAi/backstory/v1.3.9/ops/hyprland/backstory.lua
 ```
 
 then add `require("hypr.backstory")` to your `hyprland.lua`.
@@ -60,7 +60,7 @@ then add `require("hypr.backstory")` to your `hyprland.lua`.
 (`omarchy-install-dev-env go`, or Install > Development > Go in the Omarchy menu):
 
 ```sh
-git clone --branch v1.3.8 https://github.com/RidgetopAi/backstory
+git clone --branch v1.3.9 https://github.com/RidgetopAi/backstory
 cd backstory && make install
 ```
 
